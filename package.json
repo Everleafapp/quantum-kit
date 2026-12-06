@@ -18,6 +18,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "tsc -p tsconfig.test.json && node --test build/test/*.test.js",
+    "test:full": "FULL=1 npm test",
     "clean": "rm -rf dist build"
   },
   "engines": {

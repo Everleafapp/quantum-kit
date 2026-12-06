@@ -24,7 +24,8 @@
     "test:full": "FULL=1 npm test",
     "clean": "rm -rf dist build",
     "vectors": "tsc -p tsconfig.test.json && node build/scripts/gen-wots-vectors.js",
-    "vectors:vault": "tsc -p tsconfig.test.json && node build/scripts/gen-vault-vectors.js"
+    "vectors:vault": "tsc -p tsconfig.test.json && node build/scripts/gen-vault-vectors.js",
+    "prepare": "npm run build"
   },
   "engines": {
     "node": ">=20.19"

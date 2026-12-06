@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+.env
+.env.*
+# Local signing state: never commit phrases, seeds or ledgers.
+*.phrase
+*.seed
+ledger.json

@@ -1,0 +1,31 @@
+{
+  "name": "@everleaf/quantum-kit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open-source post-quantum tools for crypto wallets: exposure scanner, hash-based one-time signatures, Leaf Vault SDK.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.test.json && node --test build/test/*.test.js",
+    "clean": "rm -rf dist build"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}

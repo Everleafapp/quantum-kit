@@ -1,4 +1,4 @@
-import { bytes32, type BytesLike } from "../bytes.js";
+import { bytes32, hexToBytes, type BytesLike } from "../bytes.js";
 import { adrs, tweakHash, ADRS_LEAF } from "./hash.js";
 import { chain, type TreeContext } from "./chain.js";
 import { digits } from "./digits.js";
@@ -36,15 +36,9 @@ export function toSignature(sig: BytesLike | BytesLike[]): WotsSignature {
     if (sig.length !== LEN) throw new Error("a signature has 67 words");
     return sig.map(bytes32);
   }
-  const b = typeof sig === "string" ? bytes32Blob(sig) : sig;
+  const b = hexToBytes(sig);
   if (b.length !== LEN * 32) throw new Error("a signature is 2,144 bytes");
   const out: Uint8Array[] = [];
   for (let i = 0; i < LEN; i++) out.push(b.slice(32 * i, 32 * i + 32));
   return out;
-}
-
-function bytes32Blob(h: string): Uint8Array {
-  const s = h.startsWith("0x") ? h.slice(2) : h;
-  if (!/^[0-9a-fA-F]*$/.test(s) || s.length % 2) throw new Error("not a hex string");
-  return Uint8Array.from(Buffer.from(s, "hex"));
 }

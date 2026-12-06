@@ -1,8 +1,30 @@
 {
   "name": "@everleaf/quantum-kit",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Open-source post-quantum tools for crypto wallets: exposure scanner, hash-based one-time signatures, Leaf Vault SDK.",
+  "keywords": [
+    "post-quantum",
+    "quantum",
+    "wots",
+    "hash-based-signatures",
+    "merkle",
+    "wallet",
+    "exposure",
+    "leaf-vault",
+    "keccak256",
+    "everleaf"
+  ],
+  "homepage": "https://github.com/Everleafapp/quantum-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Everleafapp/quantum-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Everleafapp/quantum-kit/issues"
+  },
+  "license": "MIT",
+  "author": "Leaf <leaf@everleaf-app.xyz>",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -10,13 +32,30 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./wots": {
+      "types": "./dist/wots/index.d.ts",
+      "default": "./dist/wots/index.js"
+    },
+    "./exposure": {
+      "types": "./dist/exposure/index.d.ts",
+      "default": "./dist/exposure/index.js"
+    },
+    "./vault": {
+      "types": "./dist/vault/index.d.ts",
+      "default": "./dist/vault/index.js"
+    },
+    "./package.json": "./package.json"
   },
   "bin": {
     "quantum-kit": "./dist/cli/bin.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "docs"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -30,7 +69,6 @@
   "engines": {
     "node": ">=20.19"
   },
-  "license": "MIT",
   "dependencies": {
     "@noble/hashes": "2.4.0",
     "@scure/base": "2.4.0",

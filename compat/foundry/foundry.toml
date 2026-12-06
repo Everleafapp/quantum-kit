@@ -1,0 +1,12 @@
+# Checks the kit's vectors against LeafVerifier.sol, the library the deployed Leaf Vaults verify with.
+#   cd compat/foundry && forge test -vv
+[profile.default]
+src = "src"
+out = "out"
+test = "test"
+libs = []
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+fs_permissions = [{ access = "read", path = "../../test/vectors" }]

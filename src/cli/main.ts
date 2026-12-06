@@ -4,10 +4,12 @@
  *   quantum-kit scan <address>      is the public key exposed, and how much is at risk?
  *   quantum-kit keygen --dir <dir>  a new vault phrase, tree and address
  *   quantum-kit sign --dir <dir>    sign a batch or a digest, once per leaf
+ *   quantum-kit verify <bundle>     check a signature as the contract would
  */
 import { scanCommand } from "./scan.js";
 import { keygenCommand } from "./keygen.js";
 import { signCommand } from "./sign.js";
+import { verifyCommand } from "./verify.js";
 import { defaultIo, UsageError, type Io } from "./util.js";
 
 export const HELP = `quantum-kit <command> [options]
@@ -16,6 +18,7 @@ Commands:
   scan <address>    is this wallet's public key on-chain, and what balance sits under it?
   keygen            make a Leaf Vault phrase, its tree of one-time keys and the vault address
   sign              sign a vault batch or a digest with the next unused one-time key
+  verify <bundle>   check a signed bundle the way the vault contract does
 
 Run "quantum-kit <command> --help" for a command's options.
 Docs: https://github.com/Everleafapp/quantum-kit`;
@@ -24,6 +27,7 @@ const COMMANDS: Record<string, (argv: string[], io: Io) => Promise<number>> = {
   scan: scanCommand,
   keygen: (a, io) => keygenCommand(a, io),
   sign: (a, io) => signCommand(a, io),
+  verify: verifyCommand,
 };
 
 export async function main(argv: string[], io: Io = defaultIo): Promise<number> {

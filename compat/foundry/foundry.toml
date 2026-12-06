@@ -10,3 +10,4 @@ evm_version = "cancun"
 optimizer = true
 optimizer_runs = 200
 fs_permissions = [{ access = "read", path = "../../test/vectors" }]
+# ForkLeafVault reads QK_FORK_URL and is skipped without it.

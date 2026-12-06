@@ -12,6 +12,9 @@
       "default": "./dist/index.js"
     }
   },
+  "bin": {
+    "quantum-kit": "./dist/cli/bin.js"
+  },
   "files": [
     "dist"
   ],
@@ -27,13 +30,13 @@
     "node": ">=20.19"
   },
   "license": "MIT",
-  "devDependencies": {
-    "@types/node": "20.19.43",
-    "typescript": "5.9.3"
-  },
   "dependencies": {
     "@noble/hashes": "2.4.0",
     "@scure/base": "2.4.0",
     "@scure/bip39": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
   }
 }

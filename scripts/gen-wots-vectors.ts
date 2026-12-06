@@ -1,7 +1,8 @@
 /**
  * Generate test/vectors/kit/wots.json: two full trees (a main tree and a guardian tree) from a public test seed, and
  * signatures over a spread of digests, with their authentication paths. The Foundry suite in compat/foundry checks
- * these against LeafVerifier.sol; test/kit-vectors.test.ts checks the kit still reproduces them.
+ * these against LeafVerifier.sol; test/kit-vectors.test.ts checks the kit still reproduces them. The leaves of each
+ * tree are written to leaves-<kind>-<epoch>.txt.
  *
  *   npm run vectors      (about a minute: two 4,096-leaf trees)
  */
@@ -34,6 +35,8 @@ for (const t of trees) {
   const levels = W.buildTree(seed, ctx);
   console.error(`tree kind ${t.kind} epoch ${t.epoch}: ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   const root = W.rootOf(levels);
+  // The leaves are public (compressed public keys); cached so tests can rebuild the tree without the slow part.
+  writeFileSync(new URL(`../../test/vectors/kit/leaves-${t.kind}-${t.epoch}.txt`, import.meta.url), levels[0].map(hex).join("\n") + "\n");
   const signatures = t.leaves.map((leaf, i) => {
     const digest = digests[i % digests.length];
     const sig = W.wotsSign(seed, ctx, leaf, digest);

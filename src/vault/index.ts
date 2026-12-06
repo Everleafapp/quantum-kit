@@ -10,6 +10,6 @@ export { LEAF_VAULT_FACTORY, LEAF_VAULT_IMPLEMENTATION, LEAF_VAULT_CHAINS, predi
 export * from "./abi.js";
 export * from "./actions.js";
 export { treeId, MemoryLedger, FileLedger, type LeafLedger } from "./ledger.js";
-export { growTree, signExecute, signRecovery, type Tree, type GrowOptions, type SignedExecute, type SignedRecovery, type ExecuteRequest } from "./signer.js";
+export { growTree, signExecute, signRecovery, ledgerKey, nextLeaf, type Tree, type GrowOptions, type SignedExecute, type SignedRecovery, type ExecuteRequest } from "./signer.js";
 export { toRelayRequest, submitRelay, RelayError, DEFAULT_RELAY_URL, RELAY_CHAINS, RELAY_MAX_CALLS, type RelayRequest, type RelayAnswer } from "./relay.js";
 export { readVault, type VaultState } from "./state.js";

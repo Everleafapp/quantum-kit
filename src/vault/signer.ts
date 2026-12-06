@@ -40,6 +40,20 @@ export function growTree(seed: BytesLike, o: GrowOptions = {}): Tree {
   return { seed: s, ctx, levels, root: bytesToHex(rootOf(levels)), id: treeId(ctx.pubSeed, ctx.kind, ctx.epoch) };
 }
 
+/**
+ * The ledger key for a leaf. A main tree has two regions with their own counters on-chain (leaves 0..4079 and the
+ * reserved 4080..4095), so they are kept apart in the ledger too: using a reserved leaf never skips normal ones.
+ */
+export function ledgerKey(tree: Tree, leaf: number): string {
+  return tree.ctx.kind === KIND_MAIN && leaf >= RESERVED_START ? `${tree.id}/reserved` : tree.id;
+}
+
+/** The next unused leaf of a region (main, reserved or the guardian tree), at or above `minLeaf`. */
+export async function nextLeaf(tree: Tree, ledger: LeafLedger, o: { reserved?: boolean; minLeaf?: number } = {}): Promise<number> {
+  const start = o.reserved ? RESERVED_START : 0;
+  return ledger.next(o.reserved ? `${tree.id}/reserved` : tree.id, Math.max(start, o.minLeaf ?? 0));
+}
+
 /** A signed execute batch: everything a relayer (or you) needs to submit it. */
 export interface SignedExecute {
   chainId: number;
@@ -65,6 +79,8 @@ export interface ExecuteRequest {
   /** The leaf to use. Default: the ledger's next free leaf at or above `minLeaf` (the vault's on-chain counter). */
   leafIndex?: number;
   minLeaf?: number;
+  /** Pick the next reserved leaf (4080..4095; for regrow, setGuardian and cancelRecovery batches only). */
+  reserved?: boolean;
 }
 
 /**
@@ -73,14 +89,14 @@ export interface ExecuteRequest {
  */
 export async function signExecute(tree: Tree, r: ExecuteRequest, ledger: LeafLedger): Promise<SignedExecute> {
   if (tree.ctx.kind !== KIND_MAIN) throw new Error("execute is signed with the main tree");
-  const reserved = r.leafIndex !== undefined && r.leafIndex >= RESERVED_START;
-  const leaf = r.leafIndex ?? (await ledger.next(tree.id, r.minLeaf ?? 0));
+  const reserved = r.leafIndex !== undefined ? r.leafIndex >= RESERVED_START : !!r.reserved;
+  const leaf = r.leafIndex ?? (await nextLeaf(tree, ledger, { reserved, minLeaf: r.minLeaf }));
   const end = reserved ? LEAVES : RESERVED_START;
   if (!Number.isInteger(leaf) || leaf < 0 || leaf >= end) throw new Error(reserved ? "no reserved leaves left" : "no signing leaves left in this tree: regrow it");
   checkLeafForCalls(r.vault, leaf, r.calls);
   const p = { chainId: r.chainId, vault: r.vault, epoch: tree.ctx.epoch, leafIndex: leaf, calls: r.calls, maxRelayFee: BigInt(r.maxRelayFee), deadline: r.deadline };
   const digest = executeDigest(p);
-  await ledger.claim(tree.id, leaf); // write-ahead: the leaf is spent from here on
+  await ledger.claim(ledgerKey(tree, leaf), leaf); // write-ahead: the leaf is spent from here on
   const sig = wotsSign(tree.seed, tree.ctx, leaf, digest);
   const path = authPath(tree.levels, leaf);
   if (!verify({ sig, leafIndex: leaf, authPath: path }, digest, tree.root, tree.ctx)) throw new Error("self-check failed: signature does not verify");
@@ -107,11 +123,11 @@ export async function signRecovery(
   ledger: LeafLedger,
 ): Promise<SignedRecovery> {
   if (guardian.ctx.kind !== KIND_GUARDIAN) throw new Error("recovery is signed with the guardian tree");
-  const leaf = r.leafIndex ?? (await ledger.next(guardian.id, r.minLeaf ?? 0));
+  const leaf = r.leafIndex ?? (await nextLeaf(guardian, ledger, { minLeaf: r.minLeaf }));
   if (!Number.isInteger(leaf) || leaf < 0 || leaf >= LEAVES) throw new Error("no guardian leaves left");
   const p = { chainId: r.chainId, vault: r.vault, guardianEpoch: guardian.ctx.epoch, leafIndex: leaf, newRoot: r.newRoot, maxRelayFee: r.maxRelayFee, deadline: r.deadline };
   const digest = recoverDigest(p);
-  await ledger.claim(guardian.id, leaf);
+  await ledger.claim(ledgerKey(guardian, leaf), leaf);
   const sig = wotsSign(guardian.seed, guardian.ctx, leaf, digest);
   const path = authPath(guardian.levels, leaf);
   if (!verify({ sig, leafIndex: leaf, authPath: path }, digest, guardian.root, guardian.ctx)) throw new Error("self-check failed: signature does not verify");

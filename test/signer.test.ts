@@ -38,6 +38,11 @@ test("reserved leaves only sign management calls", async () => {
   const s = await signExecute(tree, { chainId: 56, vault, calls: [regrow(vault, "0x" + "ab".repeat(32))], maxRelayFee: 0n, deadline: 1, leafIndex: 4080 }, ledger);
   assert.equal(s.leafIndex, 4080);
   await assert.rejects(signExecute(tree, { chainId: 56, vault, calls: [], maxRelayFee: 0n, deadline: 1, minLeaf: 4080 }, ledger), /no signing leaves/);
+  // using a reserved leaf does not move the normal counter, and the next reserved one follows
+  const n = await signExecute(tree, { chainId: 56, vault, calls: [sendNative(to, 1n)], maxRelayFee: 0n, deadline: 1 }, ledger);
+  assert.equal(n.leafIndex, 0);
+  const r = await signExecute(tree, { chainId: 56, vault, calls: [regrow(vault, "0x" + "ab".repeat(32))], maxRelayFee: 0n, deadline: 1, reserved: true }, ledger);
+  assert.equal(r.leafIndex, 4081);
 });
 
 test("guardian recovery needs the guardian tree", async () => {

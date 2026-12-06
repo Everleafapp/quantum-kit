@@ -5,5 +5,9 @@
     "outDir": "build",
     "declaration": false
   },
-  "include": ["src", "test"]
+  "include": [
+    "src",
+    "test",
+    "scripts"
+  ]
 }

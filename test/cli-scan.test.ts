@@ -1,14 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { main } from "../src/cli/main.js";
-import type { Io } from "../src/cli/util.js";
 import { mockRpc } from "./mockrpc.js";
+import { capture } from "./helpers.js";
 
-export function capture(env: Record<string, string> = {}, fetch?: any): Io & { stdout: string[]; stderr: string[] } {
-  const stdout: string[] = [];
-  const stderr: string[] = [];
-  return { stdout, stderr, out: (s) => stdout.push(s), err: (s) => stderr.push(s), env, fetch };
-}
 
 const A = "0x" + "ab".repeat(20);
 const evm = (nonce: number, balance: bigint) =>

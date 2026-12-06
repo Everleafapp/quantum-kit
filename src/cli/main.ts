@@ -2,20 +2,24 @@
  * quantum-kit: post-quantum tools for crypto wallets.
  *
  *   quantum-kit scan <address>      is the public key exposed, and how much is at risk?
+ *   quantum-kit keygen --dir <dir>  a new vault phrase, tree and address
  */
 import { scanCommand } from "./scan.js";
+import { keygenCommand } from "./keygen.js";
 import { defaultIo, UsageError, type Io } from "./util.js";
 
 export const HELP = `quantum-kit <command> [options]
 
 Commands:
   scan <address>    is this wallet's public key on-chain, and what balance sits under it?
+  keygen            make a Leaf Vault phrase, its tree of one-time keys and the vault address
 
 Run "quantum-kit <command> --help" for a command's options.
 Docs: https://github.com/Everleafapp/quantum-kit`;
 
 const COMMANDS: Record<string, (argv: string[], io: Io) => Promise<number>> = {
   scan: scanCommand,
+  keygen: (a, io) => keygenCommand(a, io),
 };
 
 export async function main(argv: string[], io: Io = defaultIo): Promise<number> {

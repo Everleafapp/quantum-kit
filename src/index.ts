@@ -1,4 +1,6 @@
 /** Everleaf Quantum Kit: post-quantum tools for crypto wallets. */
 export const VERSION = "0.0.0";
 export * as wots from "./wots/index.js";
+export * as exposure from "./exposure/index.js";
+export { scan } from "./exposure/index.js";
 export * from "./bytes.js";

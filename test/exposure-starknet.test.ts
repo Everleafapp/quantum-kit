@@ -107,3 +107,11 @@ test("a contract without known getters, and a node that is down", async () => {
   assert.equal(d.exposure, "unknown");
   assert.equal(d.chains[0].status, "unread");
 });
+
+test("a class in safeClassHashes counts as hash-based without asking for a signer", async () => {
+  const f = node({ deployed: true, nonce: 3, account: { get_public_key: ["0xabc"] }, strk: 1n });
+  const r = await scanStarknet(ACC, { ...opts(f), safeClassHashes: ["0x0123"] });
+  assert.equal(r.exposure, "vault");
+  assert.match(r.reason, /safe class hashes/);
+  assert.ok(!f.methods.includes("starknet_call") || r.chains.every((c) => c.atRisk === 0n));
+});

@@ -82,6 +82,7 @@ export type StarknetSigner =
   | { kind: "stark"; publicKey: string; via: string }
   | { kind: "eth-address"; owner: string }
   | { kind: "guid"; guid: string }
+  | { kind: "safe-class"; classHash: string }
   | { kind: "unknown" };
 
 /** Ask the account who signs for it. Leaf account first, then the common classical getters. */
@@ -108,6 +109,8 @@ export async function probeStarknetSigner(urls: readonly string[], address: stri
 
 export interface StarknetScanOptions extends RpcOptions {
   rpcs?: readonly string[];
+  /** Class hashes of accounts with hash-based signers that do not answer `signer_info` (counted as vaults). */
+  safeClassHashes?: readonly string[];
 }
 
 async function balanceOf(urls: readonly string[], token: string, address: string, o: RpcOptions): Promise<bigint | null> {
@@ -141,7 +144,8 @@ export async function scanStarknet(address: string, o: StarknetScanOptions = {})
     if (classHash) {
       const n = await snRpc<string>(urls, "starknet_getNonce", ["latest", a], o);
       nonce = "result" in n ? Number(BigInt(n.result)) : 0;
-      signer = await probeStarknetSigner(urls, a, o);
+      const safe = (o.safeClassHashes ?? []).some((h) => BigInt(h) === BigInt(classHash!));
+      signer = safe ? { kind: "safe-class", classHash: classHash! } : await probeStarknetSigner(urls, a, o);
     }
     for (const t of STARKNET_TOKENS) balances.push(await balanceOf(urls, t.address, a, o));
   } catch (e) {
@@ -155,6 +159,9 @@ export async function scanStarknet(address: string, o: StarknetScanOptions = {})
   if (!classHash) {
     status = held ? "hidden" : "empty";
     reason = "Not deployed: only a hash of the account's key and settings is on-chain. Deploying the account shows its key, unless it is a hash-based account.";
+  } else if (signer.kind === "safe-class") {
+    status = "vault";
+    reason = "A hash-based account (its class is in the given list of safe class hashes).";
   } else if (signer.kind === "leaf") {
     status = "vault";
     reason = `A leaf account: hash-based one-time keys (WOTS+ over Poseidon), tree epoch ${signer.epoch}, ${signer.nextLeaf} transaction leaves used. No elliptic-curve key.`;

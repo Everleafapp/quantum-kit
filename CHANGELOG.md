@@ -1,7 +1,25 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-07)
 
+Safety fix: a Leaf Vault destination on a chain without the vault factory or program was not refused anywhere in the
+kit. Coins sent to such an address cannot be moved again. Planners built on the kit should run the new guard.
+
+- `guard` (new, also `@everleaf/quantum-kit/guard`): `checkDestinationStatic` (no network) and `checkDestination`
+  (reads the chain) answer whether a destination may be used as a safe place, with a level (ok, warn, refuse) and a
+  stable code. A Leaf Vault is refused on EVM chains without the factory (`NO_VAULT_FACTORY`, for example Ethereum
+  mainnet), on every Solana cluster while the program is not deployed (`NO_VAULT_PROGRAM`), when the factory has no
+  code (`FACTORY_NOT_DEPLOYED`), when the destination is another contract, has sent transactions or carries an
+  EIP-7702 delegation, when it does not match a given root and salt, and when the chain does not answer.
+  `isVaultUsableOn(chain)` checks the factory alone.
+- CLI: `quantum-kit check-destination <address> --chain <chain>` (exit 3 on a refusal).
+- `exposure`: EVM rows carry a stable `code`, with `EXPOSURE_EXPLANATIONS` for the longer text. EIP-7702 delegations
+  get `EVM_7702_DELEGATED` and the target in `delegatedTo`; the explanation says why delegating does not retire the
+  key.
+- `exposure`: the Starknet scanner takes `safeClassHashes` (accounts with hash-based signers that do not answer
+  `signer_info`), so other tools can use it as their only Starknet scanner.
+- Packaging: no longer `private`; `files`, `sideEffects`, `publishConfig`, a `./guard` export and a `prepublishOnly`
+  check, ready for npm. Not published to npm yet.
 - `exposure`: Starknet. Not deployed is hidden; a deployed STARK-curve account (`get_public_key`, `getPublicKey`,
   `get_signers`, STARK-key `get_owner`) is exposed; an Ethereum-address or GUID owner is exposed once the account
   has sent a transaction; a leaf account counts as hash-based. STRK and ETH balances. `scan` detects Starknet

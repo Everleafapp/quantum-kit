@@ -10,7 +10,9 @@ Open-source tools for the post-quantum safety of crypto wallets, in TypeScript:
   the vault address, signed actions, and the relay request.
 - **`starknet`**: the signature scheme of the [Starknet leaf account](#starknet) (WOTS+ over Poseidon) and a signer
   that returns the account's signature for a transaction hash.
-- **`quantum-kit`**: a command-line tool: `scan`, `keygen`, `sign`, `verify`.
+- **`guard`**: may funds go to this destination as a "safe place"? A Leaf Vault address is only accepted on a chain
+  where the vault factory (EVM) or program (Solana) is really deployed; everything else is refused with a stable code.
+- **`quantum-kit`**: a command-line tool: `scan`, `keygen`, `sign`, `verify`, `check-destination`.
 
 Node 20.19 or later. Three runtime dependencies, all audited, widely used libraries: `@noble/hashes`, `@scure/base`,
 `@scure/bip39`. No API keys: every network read goes to public endpoints you can replace with your own.
@@ -49,7 +51,8 @@ that pay gas still use elliptic-curve keys.
 
 ## Install
 
-The package is not on npm. Install it from GitHub (it builds itself on install):
+The package is not on npm yet (the package metadata is ready for it). Install it from GitHub (it builds itself on
+install):
 
 ```sh
 npm install github:Everleafapp/quantum-kit
@@ -71,6 +74,8 @@ quantum-kit scan <address>       is the public key on-chain, and what balance si
 quantum-kit keygen --dir <dir>   a new 24-word phrase, its tree of one-time keys and the vault address
 quantum-kit sign --dir <dir>     sign a vault batch or a digest, once per leaf
 quantum-kit verify <bundle>      check a signature the way the vault contract does
+quantum-kit check-destination <address> --chain <chain>
+                                 may funds go here as a safe place?
 ```
 
 ### scan
@@ -89,6 +94,54 @@ empty / unread, the nonce, the native balance and the part of it under an expose
 (mempool.space, then blockstream.info); Solana its public RPC. The exit code is 2 when the key is exposed, 0 otherwise.
 
 Balances are native coins only: tokens are not counted yet, and nothing is priced.
+
+Every EVM row also carries a stable `code` (`EVM_SENT`, `EVM_7702_DELEGATED`, `EVM_KEY_SHOWN_ON_OTHER_CHAIN`,
+`EVM_NEVER_SENT`, `EVM_CONTRACT`, `LEAF_VAULT`, ...) with a longer text in `EXPOSURE_EXPLANATIONS`. An account with an
+**EIP-7702 delegation** is reported as exposed, with the delegation target in `delegatedTo`: the account's own ECDSA
+key signed the authorization and keeps full control (it can send, re-delegate or remove the delegation), so
+delegating, even to a contract that checks post-quantum signatures, does not retire the key.
+
+### check-destination
+
+```sh
+$ quantum-kit check-destination 0xYourVault --chain ethereum
+REFUSE NO_VAULT_FACTORY: There is no Leaf Vault factory on Ethereum. A vault address there belongs to nobody: ...
+
+$ quantum-kit check-destination 0xYourVault --chain bsc --root 0x<first root> --salt 0x<salt>
+OK PREDICTED_VAULT: The vault address matches its first root and salt, and the Leaf Vault factory is deployed ...
+```
+
+A vault address can be computed for any chain, but on a chain without the factory nobody can ever sign for it, so
+coins sent there are stuck. The guard checks, in this order: the address format; that the chain has the factory
+(EVM) or the program (Solana) in the kit's deployment list; then, reading the chain, that the factory and its
+implementation have code, that a destination with code is a vault the factory deployed, and that a destination
+without code has never sent a transaction (with `--root`/`--salt` it must also be their predicted address). A
+Starknet destination must answer as a leaf account. A chain that does not answer is a refusal, never a pass.
+
+| Code | Level | Meaning |
+|---|---|---|
+| `VAULT_CHAIN_OPEN`, `DEPLOYED_VAULT`, `PREDICTED_VAULT`, `LEAF_ACCOUNT` | ok | the destination is a vault, or can become one |
+| `UNVERIFIED_VAULT_ADDRESS`, `UNDEPLOYED_ACCOUNT` | warn | the chain is fine, but an empty address cannot be told apart from a new ordinary one |
+| `PLAIN_ADDRESS` | warn | `--kind address`: an ordinary wallet, not hash-based |
+| `NO_VAULT_FACTORY` | refuse | an EVM chain without the factory (for example Ethereum mainnet) |
+| `NO_VAULT_PROGRAM` | refuse | a Solana cluster without the vault program (all of them, as of 2026-12-07) |
+| `FACTORY_NOT_DEPLOYED` | refuse | the chain is listed, but the factory or implementation has no code |
+| `NOT_A_LEAF_VAULT`, `NOT_A_LEAF_ACCOUNT` | refuse | a contract or account that is not a vault |
+| `DESTINATION_HAS_SENT` | refuse | the address has signed (a nonce, or an EIP-7702 delegation): it is an ordinary key |
+| `PREDICTION_MISMATCH` | refuse | not the vault address of the given root and salt |
+| `CHAIN_UNREAD`, `UNKNOWN_CHAIN`, `BAD_ADDRESS`, `WRONG_KIND` | refuse | could not check, or not a valid input |
+
+In code:
+
+```ts
+import { checkDestinationStatic, checkDestination, isVaultUsableOn } from "@everleaf/quantum-kit/guard";
+
+checkDestinationStatic({ family: "evm", chain: "ethereum", address }).code;   // "NO_VAULT_FACTORY", no network
+(await checkDestination({ family: "evm", chain: "base", address })).allowed;  // reads Base
+(await isVaultUsableOn(56)).code;                                              // "VAULT_CHAIN_OPEN" on BNB Chain
+```
+
+The static check is synchronous and browser-safe; run it in every planner before building a transaction.
 
 ### keygen, sign, verify
 

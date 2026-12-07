@@ -5,14 +5,15 @@ import { toJson, UsageError, type Io } from "./util.js";
 export const SCAN_HELP = `quantum-kit scan <address> [options]
 
   Is this wallet's public key already on-chain, and how much sits under it?
-  EVM (0x...): every chain below. Bitcoin (1..., 3..., bc1...) or a raw public key. Solana (base58).
+  EVM (0x + 40 hex): every chain below. Starknet (0x + 41 to 64 hex). Bitcoin (1..., 3..., bc1...) or a raw
+  public key. Solana (base58).
 
   --json               machine-readable output
   --chains a,b         EVM chains to read (default: all): ${EVM_CHAINS.map((c) => c.id).join(", ")}
-  --rpc id=url         use your own endpoint for a chain (repeatable; id may be solana or bitcoin)
+  --rpc id=url         use your own endpoint for a chain (repeatable; id may be solana, bitcoin or starknet)
   --timeout ms         per-request timeout (default 10000)
 
-  Environment: QK_RPC_<ID>=url (for example QK_RPC_BSC, QK_RPC_SOLANA, QK_RPC_BITCOIN).`;
+  Environment: QK_RPC_<ID>=url (for example QK_RPC_BSC, QK_RPC_SOLANA, QK_RPC_BITCOIN, QK_RPC_STARKNET).`;
 
 const MARK: Record<string, string> = { exposed: "EXPOSED", hidden: "hidden", contract: "contract", vault: "vault", empty: "empty", unread: "unread" };
 
@@ -42,7 +43,7 @@ export async function scanCommand(argv: string[], io: Io): Promise<number> {
     const unknown = want.filter((w) => !EVM_CHAINS.some((c) => c.id === w));
     if (unknown.length) throw new UsageError(`unknown chain: ${unknown.join(", ")}`);
   }
-  const o: ScanOptions = { chains, rpcs, solanaRpcs: rpcs.solana, bitcoinApis: rpcs.bitcoin, timeoutMs: values.timeout ? Number(values.timeout) : undefined, fetch: io.fetch as FetchLike | undefined };
+  const o: ScanOptions = { chains, rpcs, solanaRpcs: rpcs.solana, bitcoinApis: rpcs.bitcoin, starknetRpcs: rpcs.starknet, timeoutMs: values.timeout ? Number(values.timeout) : undefined, fetch: io.fetch as FetchLike | undefined };
   const r = await scan(positionals[0], o);
 
   if (values.json) {

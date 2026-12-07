@@ -26,6 +26,10 @@ jobs:
       - run: npm test
       - name: CLI smoke test
         run: node dist/cli/bin.js --help && node examples/verify-vector.mjs
+      - name: guard refuses a vault on Ethereum (offline)
+        run: "! node dist/cli/bin.js check-destination 0x000000000000000000000000000000000000dEaD --chain ethereum --offline"
+      - name: package contents
+        run: npm pack --dry-run
 
   solidity:
     name: solidity verifier

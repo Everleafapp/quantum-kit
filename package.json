@@ -1,7 +1,6 @@
 {
   "name": "@everleaf/quantum-kit",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
   "description": "Open-source post-quantum tools for crypto wallets: exposure scanner, hash-based one-time signatures, Leaf Vault SDK.",
   "keywords": [
     "post-quantum",
@@ -14,6 +13,7 @@
     "leaf-vault",
     "keccak256",
     "everleaf",
+    "destination-guard",
     "starknet",
     "poseidon"
   ],
@@ -28,6 +28,7 @@
   "license": "MIT",
   "author": "Leaf <leaf@everleaf-app.xyz>",
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -51,6 +52,10 @@
       "types": "./dist/starknet/index.d.ts",
       "default": "./dist/starknet/index.js"
     },
+    "./guard": {
+      "types": "./dist/guard/index.d.ts",
+      "default": "./dist/guard/index.js"
+    },
     "./package.json": "./package.json"
   },
   "bin": {
@@ -58,11 +63,16 @@
   },
   "files": [
     "dist",
+    "!dist/**/*.map",
     "README.md",
     "LICENSE",
     "SECURITY.md",
+    "CHANGELOG.md",
     "docs"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "tsc -p tsconfig.test.json && node --test build/test/*.test.js",
@@ -70,7 +80,9 @@
     "clean": "rm -rf dist build",
     "vectors": "tsc -p tsconfig.test.json && node build/scripts/gen-wots-vectors.js",
     "vectors:vault": "tsc -p tsconfig.test.json && node build/scripts/gen-vault-vectors.js",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run clean && npm run build && npm test",
+    "pack:check": "npm pack --dry-run --json"
   },
   "engines": {
     "node": ">=20.19"

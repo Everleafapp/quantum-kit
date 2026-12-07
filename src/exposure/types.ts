@@ -12,6 +12,21 @@
 export type ExposureStatus = "exposed" | "hidden" | "contract" | "vault" | "empty" | "unread";
 export type Family = "evm" | "solana" | "bitcoin" | "starknet";
 
+/**
+ * Why a row has its status, as a stable code (the `reason` sentence may change wording; the code does not).
+ * Set on EVM rows; see EXPOSURE_EXPLANATIONS for the longer text.
+ */
+export type ExposureCode =
+  | "EVM_SENT"
+  | "EVM_7702_DELEGATED"
+  | "EVM_KEY_SHOWN_ON_OTHER_CHAIN"
+  | "EVM_NEVER_SENT"
+  | "EVM_CONTRACT"
+  | "EVM_CONTRACT_ON_OTHER_CHAIN"
+  | "LEAF_VAULT"
+  | "EMPTY"
+  | "UNREAD";
+
 export interface ChainExposure {
   /** Chain id in this kit ("bsc", "solana", "bitcoin", ...). */
   chain: string;
@@ -19,6 +34,10 @@ export interface ChainExposure {
   status: ExposureStatus;
   /** One plain sentence. */
   reason: string;
+  /** A stable code for the reason (EVM rows). */
+  code?: ExposureCode;
+  /** EIP-7702: the contract this account delegates to (only when the code is EVM_7702_DELEGATED). */
+  delegatedTo?: string;
   /** Native balance in base units (wei, lamports, satoshis); null when unread. */
   balance: bigint | null;
   symbol: string;

@@ -19,7 +19,7 @@ export * from "./types.js";
 export { jsonRpc, getJson, RpcError, type FetchLike, type RpcOptions } from "./rpc.js";
 export { EVM_CHAINS, SOLANA_RPCS, BITCOIN_APIS, STARKNET_RPCS, STARKNET_TOKENS, evmChain, formatUnits, type EvmChain } from "./chains.js";
 export { scanStarknet, probeStarknetSigner, isStarknetAddress, starknetAddress, starknetSelector, type StarknetScanOptions, type StarknetSigner } from "./starknet.js";
-export { scanEvm, probeEvm, isEvmAddress, isDelegated, LEAF_VAULT_FACTORY, type EvmScanOptions, type EvmProbe } from "./evm.js";
+export { scanEvm, probeEvm, isEvmAddress, isDelegated, hasPlainCode, delegationTarget, EXPOSURE_EXPLANATIONS, LEAF_VAULT_FACTORY, type EvmScanOptions, type EvmProbe } from "./evm.js";
 export { scanSolana, isSolanaAddress, type SolanaScanOptions } from "./solana.js";
 export { scanBitcoin, bitcoinVerdict, type BitcoinScanOptions } from "./bitcoin.js";
 export { parseBitcoinAddress, isBitcoinAddress, scriptHash, type BitcoinAddress, type BitcoinAddressType } from "./bitcoin-address.js";

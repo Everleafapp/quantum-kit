@@ -2,11 +2,14 @@
 
 Open-source tools for the post-quantum safety of crypto wallets, in TypeScript:
 
-- **`exposure`**: is a wallet's public key already on-chain, and how much sits under it? EVM, Solana and Bitcoin.
+- **`exposure`**: is a wallet's public key already on-chain, and how much sits under it? EVM, Solana, Bitcoin and
+  Starknet.
 - **`wots`**: hash-based one-time signatures (WOTS+ over keccak256) and the Merkle tree of 4,096 of them that the
   Leaf Vault uses, byte for byte what its on-chain verifier checks.
 - **`vault`**: a small SDK for the [Leaf Vault](#leaf-vault-compatibility): keys from a 24-word phrase, the tree root,
   the vault address, signed actions, and the relay request.
+- **`starknet`**: the signature scheme of the [Starknet leaf account](#starknet) (WOTS+ over Poseidon) and a signer
+  that returns the account's signature for a transaction hash.
 - **`quantum-kit`**: a command-line tool: `scan`, `keygen`, `sign`, `verify`.
 
 Node 20.19 or later. Three runtime dependencies, all audited, widely used libraries: `@noble/hashes`, `@scure/base`,
@@ -181,6 +184,42 @@ more than the signed `maxRelayFee`, and a relayer can only submit exactly what w
   "salt": "0x…"                   // … and the public seed
 }
 ```
+
+## Starknet
+
+Every Starknet account is a contract with its own signature check, so "exposed" depends on the account:
+
+| Account | Verdict |
+|---|---|
+| Not deployed yet (funds sent to a counterfactual address) | hidden: only a hash of the key and settings is on-chain |
+| Deployed, STARK-curve key (OpenZeppelin, Argent, Braavos by default): `get_public_key`, `getPublicKey`, `get_signers`, or a STARK-key `get_owner` | exposed: the key is stored on-chain and was in the deployment |
+| Deployed, owner is an Ethereum address (secp256k1) or another signer type known only by its GUID | exposed once the account has sent a transaction, hidden before |
+| A [leaf account](https://github.com/Everleafapp/leaf-account-starknet) (`signer_info`) | vault: hash-based one-time keys, no elliptic-curve key |
+| Anything else deployed | contract: the scanner cannot tell which key signs |
+
+```sh
+$ quantum-kit scan 0x04a1...                     # 41 to 64 hex digits: read as Starknet (40 is EVM)
+$ quantum-kit scan 0x04a1... --rpc starknet=https://your-node.example/rpc/v0_10
+```
+
+STRK and ETH balances are read with `balance_of`; other tokens are not listed. Public RPCs by default
+(`STARKNET_RPCS`), JSON-RPC spec 0.10.
+
+The `starknet` module signs for the leaf account without starknet.js:
+
+```ts
+import { starknet } from "@everleaf/quantum-kit";
+
+const seed = starknet.newSeed();                              // 32 bytes, keep offline
+const tree = starknet.buildTree(seed, 0, 10);                 // single thread; slow in JavaScript, build once
+const signer = new starknet.StarknetLeafSigner(seed, tree, { epoch: 0, nextTx: 0, nextMsg: 0 }, saveLedger);
+const signature = signer.sign(txHash);                        // [leaf, 66 chain values, 10 path nodes]
+```
+
+It produces the same keys, roots and signatures as the leaf account's own signer (vectors in
+`test/vectors/starknet`). For deploying and sending transactions with starknet.js, use that repository's `signer/`
+package. The scheme: [leaf-account-starknet/docs/SCHEME.md](https://github.com/Everleafapp/leaf-account-starknet/blob/main/docs/SCHEME.md).
+The leaf account is beta and not audited.
 
 ## Leaf Vault compatibility
 

@@ -34,6 +34,15 @@ export const EVM_CHAINS: readonly EvmChain[] = [
 
 export const SOLANA_RPCS: readonly string[] = ["https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"];
 
+/** Public Starknet mainnet JSON-RPC endpoints (spec 0.10). */
+export const STARKNET_RPCS: readonly string[] = ["https://starknet-rpc.publicnode.com", "https://api.zan.top/public/starknet-mainnet/rpc/v0_10"];
+
+/** The Starknet tokens the scanner reads a balance of (both are 18-decimal ERC-20 contracts). */
+export const STARKNET_TOKENS: readonly { chain: string; name: string; symbol: string; decimals: number; address: string }[] = [
+  { chain: "starknet", name: "Starknet", symbol: "STRK", decimals: 18, address: "0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d" },
+  { chain: "starknet-eth", name: "Starknet (ETH)", symbol: "ETH", decimals: 18, address: "0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7" },
+];
+
 /** Esplora-compatible REST APIs. */
 export const BITCOIN_APIS: readonly string[] = ["https://mempool.space/api", "https://blockstream.info/api"];
 

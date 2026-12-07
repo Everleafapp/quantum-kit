@@ -5,12 +5,12 @@
  *   private key from it ("harvest now, decrypt later": the key is already recorded, the attack can come later).
  * - hidden: only a hash of the key is visible; it becomes exposed the first time the wallet signs a transaction.
  * - contract: code, not a key; as safe as whoever controls it.
- * - vault: a Leaf Vault, controlled by hash-based one-time keys.
+ * - vault: a Leaf Vault or a Starknet leaf account, controlled by hash-based one-time keys.
  * - empty: nothing held and nothing sent here.
  * - unread: the chain did not answer.
  */
 export type ExposureStatus = "exposed" | "hidden" | "contract" | "vault" | "empty" | "unread";
-export type Family = "evm" | "solana" | "bitcoin";
+export type Family = "evm" | "solana" | "bitcoin" | "starknet";
 
 export interface ChainExposure {
   /** Chain id in this kit ("bsc", "solana", "bitcoin", ...). */
@@ -25,7 +25,7 @@ export interface ChainExposure {
   decimals: number;
   /** The part of the balance under an exposed key (0 unless status is "exposed"). */
   atRisk: bigint;
-  /** EVM: transactions sent from the address on this chain. */
+  /** EVM and Starknet: transactions sent from the address on this chain. */
   nonce?: number;
   /** Bitcoin: the address type. */
   addressType?: string;

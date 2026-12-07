@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- `exposure`: Starknet. Not deployed is hidden; a deployed STARK-curve account (`get_public_key`, `getPublicKey`,
+  `get_signers`, STARK-key `get_owner`) is exposed; an Ethereum-address or GUID owner is exposed once the account
+  has sent a transaction; a leaf account counts as hash-based. STRK and ETH balances. `scan` detects Starknet
+  addresses (0x + 41 to 64 hex digits).
+- `starknet`: the leaf account's WOTS+ over Poseidon (Poseidon with StarkWare's round constants, no new dependency),
+  key derivation, trees, and a signer with a ledger saved before each signature. Same vectors as
+  Everleafapp/leaf-account-starknet.
+
 ## 0.1.0 (2026-12-06)
 
 First release.

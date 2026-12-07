@@ -13,7 +13,9 @@
     "exposure",
     "leaf-vault",
     "keccak256",
-    "everleaf"
+    "everleaf",
+    "starknet",
+    "poseidon"
   ],
   "homepage": "https://github.com/Everleafapp/quantum-kit#readme",
   "repository": {
@@ -44,6 +46,10 @@
     "./vault": {
       "types": "./dist/vault/index.d.ts",
       "default": "./dist/vault/index.js"
+    },
+    "./starknet": {
+      "types": "./dist/starknet/index.d.ts",
+      "default": "./dist/starknet/index.js"
     },
     "./package.json": "./package.json"
   },

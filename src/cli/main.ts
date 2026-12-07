@@ -5,11 +5,13 @@
  *   quantum-kit keygen --dir <dir>  a new vault phrase, tree and address
  *   quantum-kit sign --dir <dir>    sign a batch or a digest, once per leaf
  *   quantum-kit verify <bundle>     check a signature as the contract would
+ *   quantum-kit check-destination   may funds go to this address as a safe place?
  */
 import { scanCommand } from "./scan.js";
 import { keygenCommand } from "./keygen.js";
 import { signCommand } from "./sign.js";
 import { verifyCommand } from "./verify.js";
+import { guardCommand } from "./guard.js";
 import { defaultIo, UsageError, type Io } from "./util.js";
 
 export const HELP = `quantum-kit <command> [options]
@@ -19,6 +21,8 @@ Commands:
   keygen            make a Leaf Vault phrase, its tree of one-time keys and the vault address
   sign              sign a vault batch or a digest with the next unused one-time key
   verify <bundle>   check a signed bundle the way the vault contract does
+  check-destination <address> --chain <c>
+                    may funds go here as a safe place? (refuses vaults on chains without the factory)
 
 Run "quantum-kit <command> --help" for a command's options.
 Docs: https://github.com/Everleafapp/quantum-kit`;
@@ -28,6 +32,7 @@ const COMMANDS: Record<string, (argv: string[], io: Io) => Promise<number>> = {
   keygen: (a, io) => keygenCommand(a, io),
   sign: (a, io) => signCommand(a, io),
   verify: verifyCommand,
+  "check-destination": guardCommand,
 };
 
 export async function main(argv: string[], io: Io = defaultIo): Promise<number> {

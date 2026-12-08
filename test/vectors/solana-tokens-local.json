@@ -1,0 +1,249 @@
+{
+  "note": "Raw account data written by the SPL Token and Token-2022 programs on a local validator (scripts/e2e-solana-tokens-local.sh in Everleafapp/quantum-move). Throwaway keys.",
+  "mints": {
+    "G6KRuS4bf1dRJy34SUqGBADpdEN6A7mk24eqFUSspXW5": {
+      "name": "A classic",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/AMqaOwAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    "So11111111111111111111111111111111111111112": {
+      "name": "wrapped SOL",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "data": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    "FGqcgWZ5oVuV22NCaqdN4kvd14PNTXnUnkXkocrxzHtf": {
+      "name": "D transfer fee",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/QEIPAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEAbADDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8f8OCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/AAAAAAAAAAAAAAAAAAAAAIgTAAAAAAAAZAAAAAAAAAAAAIgTAAAAAAAAZAA="
+    },
+    "EmCfhLU7wh3qtDudAkTFKYEYdi6eKGi7iVXvVuEvqkYz": {
+      "name": "C Token-2022 plain",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/ECcAAAAAAAACAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    "HnvvKP6wWqJn8J2iuUSWynja9nT6UJ5YiwQfh8NYx6j4": {
+      "name": "E permanent delegate",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/CgAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQwAIADDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fw=="
+    },
+    "Zr58KFwXzfcS3bdXd8J94K64ewWLLVxziPgk13pb1zu": {
+      "name": "J frozen account",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/CQAAAAAAAAAAAQEAAADDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fw=="
+    },
+    "hieFrswfWaHAyBUPmmXZaTAcS5GeXPsQNSKd3kK4U1A": {
+      "name": "L delegate approved",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/CAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    "2dz3WRH9zRBrQtRvGxQak3UmmSouHNhbJEuQgZ6q79Sj": {
+      "name": "H confidential transfers allowed",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/BwAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAQQDDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    "FUk5qJCjdvvCQHvtBa8x1hbALt9chFBKRukFiTfDPVay": {
+      "name": "K new accounts frozen",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/BgAAAAAAAAAAAQEAAADDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQYAAQAC"
+    },
+    "DMjScJoCa43VPEJqbswUB4jWAHCaBg998UXJkorHBTsa": {
+      "name": "B classic, non-associated account",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/BQAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    "Em1gb1da26hxtffDpogSfZXvWjsC6c5UiaBbdoAg7Te9": {
+      "name": "I paused",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/BAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARoAIQDDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwE="
+    },
+    "DthribA4Q2bGBrqoWKZ4dNejFLGxnUwfqCWNRyAXKBgR": {
+      "name": "G transfer hook",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/AwAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ4AQADDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8f2Fek/I3iyo9XbSxSNNqY9hD/zb7Nnw/FJvM2y1/qiLn"
+    },
+    "9dzDMBch3XTfZSmewoYXkygPqgKtusEbJemBNu8TRqjd": {
+      "name": "F non-transferable",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "AQAAAMOCHenc4tEd8O6KqJeVB82boYStp0RIeZAY2sahWHx/AQAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQkAAAA="
+    }
+  },
+  "accounts": [
+    {
+      "address": "8jMyZLpEtkdxGGXHoWBAV4sTRKDzqprWaXE4AM633kQG",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "data": "4DwLzZ+boNqFiDzfJ1hUpKm8pubFdj+EybzKjAq6+abDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwDKmjsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "expect": {
+        "movable": true,
+        "warnings": [],
+        "extensions": []
+      }
+    },
+    {
+      "address": "3JpnbkjAqENQXPLG17BZNZ1BVdrygGGQQ684Fw96zg6b",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "data": "BpuIV/6rgYT7aH9jRhjANdrEOdwa6ztVmKDwAAAAAAHDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fxBHrh0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEAAADwHR8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "expect": {
+        "movable": true,
+        "warnings": [
+          "WRAPPED_SOL"
+        ],
+        "extensions": []
+      }
+    },
+    {
+      "address": "GZWEnMLZd5uyDBxGSSkxeYb7JuCzqS5tJELjizV6d66E",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "1BJMaSDAkQsUjqENXellj39ZjhmsDk6KF2DxoO7OG6zDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8f0BCDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgcAAAACAAgAAAAAAAAAAAA=",
+      "expect": {
+        "movable": true,
+        "warnings": [
+          "TRANSFER_FEE"
+        ],
+        "extensions": [
+          "TransferFeeConfig",
+          "ImmutableOwner",
+          "TransferFeeAmount"
+        ]
+      }
+    },
+    {
+      "address": "CeAiJBnSZ2c3SgoYydPzNmrmpCJtBzTR6UNiC5hNYZjf",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "zHqtgLDQlGslK9D8i9DAICwl8guAGgjD9hcfEFYY1TvDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fxAnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgcAAAA=",
+      "expect": {
+        "movable": true,
+        "warnings": [],
+        "extensions": [
+          "ImmutableOwner"
+        ]
+      }
+    },
+    {
+      "address": "3uYjHgXiVXRXiaQWoDacM8jAHCjukgXnhBBSuaNdzhXi",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "+X8YC7HZLfzFUWHLuOB1JsRUEnLvaXANrCiP7ONPIKPDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgcAAAA=",
+      "expect": {
+        "movable": true,
+        "warnings": [
+          "PERMANENT_DELEGATE"
+        ],
+        "extensions": [
+          "PermanentDelegate",
+          "ImmutableOwner"
+        ]
+      }
+    },
+    {
+      "address": "GFfXKMR1G8GTwSprwwKSTfMZLRgpDKniw2g1cTwGK1DS",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "data": "CGoSIEqhtRDG8xr6az+E/NPD4/rMk9RaVNkgX+q7eh7Dgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "expect": {
+        "movable": false,
+        "warnings": [
+          "TOKEN_FROZEN"
+        ],
+        "extensions": []
+      }
+    },
+    {
+      "address": "CA1PiC6R52j74c5PmWaE6HuoRB49wgayGbyA9Yrvmcd7",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "data": "Cm5RSMHCdaGk5PMb40urn2yg+P6eVbx8Oz4/0pHA7M3Dgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwgAAAAAAAAAAQAAAFj1qa+SiukD4Uz5uGvDW9KaZeoSBvIof3unJ5bQd1aRAQAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "expect": {
+        "movable": true,
+        "warnings": [
+          "DELEGATE_SET"
+        ],
+        "extensions": []
+      }
+    },
+    {
+      "address": "J1tHwnuXZzKFf2u8deGGf64C5LJznH1NRy8BGFoQS7kc",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "GFUYVE78sR/2mFH/osfty+juyGbHiEO5D2WShakwJ4TDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgcAAAA=",
+      "expect": {
+        "movable": true,
+        "warnings": [
+          "CONFIDENTIAL_MINT"
+        ],
+        "extensions": [
+          "ConfidentialTransferMint",
+          "ImmutableOwner"
+        ]
+      }
+    },
+    {
+      "address": "A1nwr5WsgPtqxdREaYXBrVEsHq6zgiX1oVoqvbJgKwX4",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "1x8DZnGLDNTnhALzgPRsQCHP/uToLPFajNsXO4WYdpLDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgcAAAA=",
+      "expect": {
+        "movable": true,
+        "warnings": [
+          "NEW_ACCOUNTS_FROZEN"
+        ],
+        "extensions": [
+          "DefaultAccountState",
+          "ImmutableOwner"
+        ]
+      }
+    },
+    {
+      "address": "EtbeEZRY8zSuVPSqrRgyTukWGTBKYJfDQq7Drjcd93ik",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "data": "t5vZHFawewrM49CqiiFZ840vOEfL5uvwjklNht7/X03Dgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "expect": {
+        "movable": true,
+        "warnings": [],
+        "extensions": []
+      }
+    },
+    {
+      "address": "EVTrX7V4uqcYvkrrGVAf3evPZgHCjNLTsRZAucjzNhkC",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "zG5B40fOcbU7XLb7DvmPcsQreMus0vexEht96F7YdpLDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgcAAAAbAAAA",
+      "expect": {
+        "movable": false,
+        "warnings": [
+          "MINT_PAUSED"
+        ],
+        "extensions": [
+          "Pausable",
+          "ImmutableOwner",
+          "PausableAccount"
+        ]
+      }
+    },
+    {
+      "address": "CR1PTniSADhvLPgUgmf15snZpxwnbttfmNqgxAevGqnr",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "v4sPzvTSAflEb4RSN+17DGksSlSl92IvYRhdwhTSmqbDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgcAAAAPAAEAAA==",
+      "expect": {
+        "movable": false,
+        "warnings": [
+          "TRANSFER_HOOK"
+        ],
+        "extensions": [
+          "TransferHook",
+          "ImmutableOwner",
+          "TransferHookAccount"
+        ]
+      }
+    },
+    {
+      "address": "3gpUwz77ULwVHWMaN2ePxU2y248eYKjBcuEqpU6B1TVr",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "data": "gFcYaeCdhan4T3tRZYhSjp88g/nll0SDOnMkuTb+HqjDgh3p3OLRHfDuiqiXlQfNm6GEradESHmQGNrGoVh8fwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgcAAAANAAAA",
+      "expect": {
+        "movable": false,
+        "warnings": [
+          "NON_TRANSFERABLE"
+        ],
+        "extensions": [
+          "NonTransferable",
+          "ImmutableOwner",
+          "NonTransferableAccount"
+        ]
+      }
+    }
+  ]
+}

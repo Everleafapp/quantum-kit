@@ -93,7 +93,26 @@ Robinhood Chain, MegaETH, Arc, Monad, X Layer, Stable). Per chain you get: expos
 empty / unread, the nonce, the native balance and the part of it under an exposed key. Bitcoin uses an Esplora API
 (mempool.space, then blockstream.info); Solana its public RPC. The exit code is 2 when the key is exposed, 0 otherwise.
 
-Balances are native coins only: tokens are not counted yet, and nothing is priced.
+Solana scans also list **SPL Token and Token-2022 accounts** owned by the address (turn it off with `--no-tokens` or
+`tokens: false`): mint, raw amount, decimals, the Token-2022 extensions of the mint and the account, and warnings with
+stable codes for what stops or changes a move:
+
+| code | level | meaning |
+|---|---|---|
+| `TOKEN_FROZEN` | block | the account is frozen by the mint's freeze authority |
+| `MINT_PAUSED` | block | the mint is paused (Token-2022 Pausable) |
+| `NON_TRANSFERABLE` | block | a non-transferable (soulbound) token |
+| `TRANSFER_HOOK` | block | transfers call a hook program that needs extra accounts |
+| `TRANSFER_FEE` | warn | the mint charges a transfer fee; `transferFee` is the fee for moving the whole amount now |
+| `PERMANENT_DELEGATE` | warn | the mint's permanent delegate can move or burn the tokens in any account |
+| `CONFIDENTIAL_BALANCE` | warn | the account may also hold an encrypted balance this scan cannot read |
+| `NEW_ACCOUNTS_FROZEN` | warn | new accounts for the mint start frozen (default account state) |
+| `UNKNOWN_EXTENSION` | warn | an extension the kit does not know |
+| `CONFIDENTIAL_MINT`, `DELEGATE_SET`, `WRAPPED_SOL`, `DISPLAY_AMOUNT_DIFFERS` | info | worth knowing, no effect on a move |
+
+Accounts are parsed from raw bytes, not from an RPC's own parser; the parser is tested against accounts written by
+the real token programs on a local validator. Token symbols and prices are not read. EVM balances are native coins
+only (ERC-20 tokens are not counted yet), and nothing is priced.
 
 Every EVM row also carries a stable `code` (`EVM_SENT`, `EVM_7702_DELEGATED`, `EVM_KEY_SHOWN_ON_OTHER_CHAIN`,
 `EVM_NEVER_SENT`, `EVM_CONTRACT`, `LEAF_VAULT`, ...) with a longer text in `EXPOSURE_EXPLANATIONS`. An account with an

@@ -1,6 +1,6 @@
 {
   "name": "@everleaf/quantum-kit",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Open-source post-quantum tools for crypto wallets: exposure scanner, hash-based one-time signatures, Leaf Vault SDK.",
   "keywords": [
     "post-quantum",

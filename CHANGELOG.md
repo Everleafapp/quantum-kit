@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 (2026-12-08)
+
+- `exposure`: Solana scans list SPL Token and Token-2022 accounts of the address (`tokens` on the Solana row, on by
+  default; `tokens: false`, `solanaTokens: false` or `--no-tokens` to skip). Accounts and mints are parsed from raw
+  bytes (`parseTokenAccount`, `parseMint`), with the Token-2022 extensions that matter for a move: transfer fee (and
+  the fee for moving the whole balance, `transferFeeFor`), transfer hook, permanent delegate, non-transferable,
+  confidential transfers, default account state, pausable. Each holding has warnings with stable codes, `movable`,
+  and the size of a new account for the mint (`newAccountSize`, for rent).
+- A token read failure does not fail the scan: the native row stays and `tokensError` says why.
+- Tests: synthetic layouts for every extension, and raw accounts written by the real token programs on a local
+  validator (`test/vectors/solana-tokens-local.json`).
+
 ## 0.2.1 (2026-12-08)
 
 Packaging only, no code changes.

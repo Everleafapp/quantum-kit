@@ -21,12 +21,38 @@ export { EVM_CHAINS, SOLANA_RPCS, BITCOIN_APIS, STARKNET_RPCS, STARKNET_TOKENS, 
 export { scanStarknet, probeStarknetSigner, isStarknetAddress, starknetAddress, starknetSelector, type StarknetScanOptions, type StarknetSigner } from "./starknet.js";
 export { scanEvm, probeEvm, isEvmAddress, isDelegated, hasPlainCode, delegationTarget, EXPOSURE_EXPLANATIONS, LEAF_VAULT_FACTORY, type EvmScanOptions, type EvmProbe } from "./evm.js";
 export { scanSolana, isSolanaAddress, type SolanaScanOptions } from "./solana.js";
+export {
+  scanSolanaTokens,
+  parseMint,
+  parseTokenAccount,
+  tokenWarnings,
+  transferFeeFor,
+  newAccountSize,
+  tokenProgramName,
+  tokenProgramId,
+  TOKEN_PROGRAM,
+  TOKEN_2022_PROGRAM,
+  ASSOCIATED_TOKEN_PROGRAM,
+  NATIVE_MINT,
+  EXTENSION_NAMES,
+  type SolanaTokenHolding,
+  type SolanaTokenScanOptions,
+  type MintInfo,
+  type TokenAccountInfo,
+  type TokenAccountState,
+  type TokenProgramName,
+  type TokenWarning,
+  type TokenWarningCode,
+  type TransferFee,
+} from "./solana-tokens.js";
 export { scanBitcoin, bitcoinVerdict, type BitcoinScanOptions } from "./bitcoin.js";
 export { parseBitcoinAddress, isBitcoinAddress, scriptHash, type BitcoinAddress, type BitcoinAddressType } from "./bitcoin-address.js";
 
 export interface ScanOptions extends EvmScanOptions {
   /** Solana RPC URLs. */
   solanaRpcs?: readonly string[];
+  /** Solana: also read SPL Token and Token-2022 accounts (default true). */
+  solanaTokens?: boolean;
   /** Esplora API base URLs. */
   bitcoinApis?: readonly string[];
   /** Starknet RPC URLs. */
@@ -52,7 +78,7 @@ export async function scan(address: string, o: ScanOptions = {}): Promise<Exposu
     case "bitcoin":
       return scanBitcoin(a, { ...o, apis: o.bitcoinApis });
     case "solana":
-      return scanSolana(a, { ...o, rpcs: o.solanaRpcs });
+      return scanSolana(a, { ...o, rpcs: o.solanaRpcs, tokens: o.solanaTokens });
     case "starknet":
       return scanStarknet(a, { ...o, rpcs: o.starknetRpcs });
     default:

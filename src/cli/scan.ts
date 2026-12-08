@@ -12,6 +12,7 @@ export const SCAN_HELP = `quantum-kit scan <address> [options]
   --chains a,b         EVM chains to read (default: all): ${EVM_CHAINS.map((c) => c.id).join(", ")}
   --rpc id=url         use your own endpoint for a chain (repeatable; id may be solana, bitcoin or starknet)
   --timeout ms         per-request timeout (default 10000)
+  --no-tokens          Solana: skip SPL Token and Token-2022 accounts (read by default)
 
   Environment: QK_RPC_<ID>=url (for example QK_RPC_BSC, QK_RPC_SOLANA, QK_RPC_BITCOIN, QK_RPC_STARKNET).`;
 
@@ -21,7 +22,7 @@ export async function scanCommand(argv: string[], io: Io): Promise<number> {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
-    options: { json: { type: "boolean" }, chains: { type: "string" }, rpc: { type: "string", multiple: true }, timeout: { type: "string" }, help: { type: "boolean", short: "h" } },
+    options: { json: { type: "boolean" }, chains: { type: "string" }, rpc: { type: "string", multiple: true }, timeout: { type: "string" }, "no-tokens": { type: "boolean" }, help: { type: "boolean", short: "h" } },
   });
   if (values.help) return io.out(SCAN_HELP), 0;
   if (positionals.length !== 1) throw new UsageError("scan takes exactly one address\n\n" + SCAN_HELP);
@@ -43,7 +44,7 @@ export async function scanCommand(argv: string[], io: Io): Promise<number> {
     const unknown = want.filter((w) => !EVM_CHAINS.some((c) => c.id === w));
     if (unknown.length) throw new UsageError(`unknown chain: ${unknown.join(", ")}`);
   }
-  const o: ScanOptions = { chains, rpcs, solanaRpcs: rpcs.solana, bitcoinApis: rpcs.bitcoin, starknetRpcs: rpcs.starknet, timeoutMs: values.timeout ? Number(values.timeout) : undefined, fetch: io.fetch as FetchLike | undefined };
+  const o: ScanOptions = { chains, rpcs, solanaRpcs: rpcs.solana, bitcoinApis: rpcs.bitcoin, starknetRpcs: rpcs.starknet, timeoutMs: values.timeout ? Number(values.timeout) : undefined, fetch: io.fetch as FetchLike | undefined, solanaTokens: !values["no-tokens"] };
   const r = await scan(positionals[0], o);
 
   if (values.json) {
@@ -57,6 +58,12 @@ export async function scanCommand(argv: string[], io: Io): Promise<number> {
       const risk = c.atRisk > 0n ? `  at risk: ${formatUnits(c.atRisk, c.decimals)} ${c.symbol}` : "";
       io.out(`  ${c.name.padEnd(18)} ${MARK[c.status].padEnd(9)} ${bal.padEnd(26)}${risk}`);
       io.out(`  ${"".padEnd(18)} ${c.reason}${c.error ? ` (${c.error})` : ""}`);
+      if (c.tokensError) io.out(`  ${"".padEnd(18)} Token accounts could not be read (${c.tokensError}).`);
+      for (const t of c.tokens ?? []) {
+        const amt = t.decimals === null ? `${t.amount} base units` : formatUnits(t.amount, t.decimals);
+        const flags = t.warnings.map((w) => w.code).join(", ");
+        io.out(`  ${"".padEnd(18)} ${t.program === "token-2022" ? "Token-2022" : "SPL token "} ${t.mint}  ${amt}${t.movable ? "" : "  NOT MOVABLE"}${flags ? `  [${flags}]` : ""}`);
+      }
     }
   }
   return r.exposure === "exposed" ? 2 : 0;

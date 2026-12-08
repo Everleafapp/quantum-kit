@@ -50,6 +50,10 @@ export interface ChainExposure {
   addressType?: string;
   /** Why the chain could not be read. */
   error?: string;
+  /** Solana: SPL Token and Token-2022 accounts owned by the address (when token scanning is on). */
+  tokens?: import("./solana-tokens.js").SolanaTokenHolding[];
+  /** Solana: why the token accounts could not be read (the native row is still valid). */
+  tokensError?: string;
 }
 
 export interface ExposureReport {

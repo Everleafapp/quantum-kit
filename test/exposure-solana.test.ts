@@ -19,7 +19,7 @@ test("always exposed; the whole balance is at risk", async () => {
     assert.equal(p[0], ADDR);
     return { context: { slot: 1 }, value: 2_500_000_000 };
   });
-  const r = await scanSolana(ADDR, { fetch: f, rpcs: ["https://sol.rpc"] });
+  const r = await scanSolana(ADDR, { fetch: f, rpcs: ["https://sol.rpc"], tokens: false });
   assert.equal(r.exposure, "exposed");
   assert.equal(r.chains[0].balance, 2_500_000_000n);
   assert.equal(r.chains[0].atRisk, 2_500_000_000n);

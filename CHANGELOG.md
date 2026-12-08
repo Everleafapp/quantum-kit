@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 (2026-12-08)
+
+Packaging only, no code changes.
+
+- `bin` is written as `dist/cli/bin.js`. With `./dist/cli/bin.js`, npm 11.11 dropped the `quantum-kit` command at
+  publish time (seen with `npm publish --dry-run`), so the CLI would not have been installed.
+- A test now checks the publish metadata (bin form, public access, pinned registry dependencies).
+
 ## 0.2.0 (2026-12-07)
 
 Safety fix: a Leaf Vault destination on a chain without the vault factory or program was not refused anywhere in the

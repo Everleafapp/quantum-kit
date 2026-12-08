@@ -59,7 +59,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "quantum-kit": "./dist/cli/bin.js"
+    "quantum-kit": "dist/cli/bin.js"
   },
   "files": [
     "dist",
